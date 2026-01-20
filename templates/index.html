@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XIAO Light Installation Portal</title>
+    <style>
+        body { margin: 0; background: black; color: white; font-family: sans-serif; overflow: hidden; }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            height: 100vh;
+            width: 100vw;
+            gap: 10px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        .quadrant { position: relative; overflow: hidden; border: 1px solid #333; }
+        .quadrant img { width: 100%; height: 100%; object-fit: cover; }
+        .label { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); padding: 5px 10px; font-size: 12px; }
+
+        /* --- THE EFFECTS --- */
+        
+        /* 1. Original: No filter */
+        .original { }
+
+        /* 2. Heat Map: Invert and Rotate Hue to simulate thermal colors */
+        .thermal { filter: invert(1) hue-rotate(180deg) saturate(3); }
+
+        /* 3. Night Vision: Grayscale + Green Tint + High Contrast */
+        .night-vision { filter: grayscale(1) brightness(1.2) contrast(1.5) sepia(1) hue-rotate(80deg) saturate(4); }
+
+        /* 4. Brightness Mask: High contrast to isolate light peaks */
+        .bright-mask { filter: contrast(5) brightness(0.5) grayscale(1); }
+    </style>
+</head>
+<body>
+
+<div class="grid-container">
+    <div class="quadrant">
+        <div class="label">LIVE FEED</div>
+        <img src="/video_proxy" class="original">
+    </div>
+    <div class="quadrant">
+        <div class="label">THERMAL SIMULATION</div>
+        <img src="/video_proxy" class="thermal">
+    </div>
+    <div class="quadrant">
+        <div class="label">NIGHT VISION</div>
+        <img src="/video_proxy" class="night-vision">
+    </div>
+    <div class="quadrant">
+        <div class="label">BRIGHTNESS MASK</div>
+        <img src="/video_proxy" class="bright-mask">
+    </div>
+</div>
+
+</body>
+</html>
